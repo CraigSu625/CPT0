@@ -28,6 +28,17 @@
         --ticker-bg: rgba(230,57,70,0.9); --ticker-text: #ffffff;
     }
 }
+.memorial-day {
+    --bg: #121212; --text: #ececec; --sub-text: #b8b8b8; --muted: #8d8d8d;
+    --card-bg: rgba(34,34,34,0.74); --card-border: rgba(255,255,255,0.14);
+    --dept-bg: rgba(34,34,34,0.62); --notice-bg: rgba(34,34,34,0.58);
+    --doc-bg: rgba(34,34,34,0.62); --nav-bg: rgba(26,26,26,0.68);
+    --nav-btn: #e4e4e4; --nav-active-bg: rgba(255,255,255,0.14); --accent: #f2f2f2;
+    --divider: #3a3a3a; --member-text: #dadada; --shadow: rgba(0,0,0,0.5);
+    --nav-shadow: rgba(0,0,0,0.6); --overlay: rgba(0,0,0,0.72);
+    --ticker-bg: #000000; --ticker-text: #ffffff;
+}
+.memorial-day .leader { background: #2b2b2b; color: #f2f2f2; }
 body { font-family: "SF Pro Display","Microsoft YaHei",sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; min-height: 100vh; overflow-x: hidden; transition: background 0.35s ease, color 0.35s ease; }
 .ticker { position: fixed; top: 0; left: 0; width: 100%; background: var(--ticker-bg); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); color: var(--ticker-text); overflow: hidden; z-index: 300; padding: 8px 0; pointer-events: none; user-select: none; }
 .ticker-track { display: flex; width: max-content; white-space: nowrap; animation: ticker-scroll 25s linear infinite; }
@@ -92,6 +103,15 @@ footer { text-align: center; padding: 30px 20px 140px; color: var(--muted); font
 </head>
 <body>
 <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>📢 热烈庆祝武中致瘦俱乐部第二届代表大会圆满闭幕！</span><span>📢 热烈庆祝武中致瘦俱乐部第二届代表大会圆满闭幕！</span></div></div>
+<script>
+(function () {
+    var now = new Date();
+    if (now.getFullYear() !== 2026 || now.getMonth() !== 11 || now.getDate() !== 13) return;
+    document.body.classList.add('memorial-day');
+    var msg = '今天是南京大屠杀纪念日，国家公祭日，愿逝者安息！';
+    document.querySelectorAll('.ticker-track span').forEach(function (el) { el.textContent = msg; });
+})();
+</script>
 <header class="app-header"><h1>武中致瘦俱乐部<span class="sub-title">（官网）</span></h1><p>小组内部组织展示</p></header>
 <main class="page-wrap">
 <section id="about" class="page-panel active"><div class="glass-card"><h2>一、俱乐部简介</h2><p>本俱乐部是面向高中生的健康减脂兴趣小组，遵循既定原则，分级管理，赏罚分明，旨在通过科学合理的饮食与运动，帮助成员达成健康减脂减重的目标。本俱乐部坚决拥护中国共产党的领导，不含有任何危害社会和人身安全的因素，遵循自愿加入的原则。</p><div class="notice">本页面仅用于小组内部展示组织架构及成员信息。涉及体重管理的活动应遵循科学、健康、安全的原则，不提倡极端节食或不健康的快速减重方式。</div></div></section>
